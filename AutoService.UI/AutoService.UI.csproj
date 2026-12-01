@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RootNamespace>AutoService.UI</RootNamespace>
+    <AssemblyName>AutoService</AssemblyName>
+    <!-- позволяет собирать проект и вне Windows (запуск — только в Windows) -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AutoService.BusinessLogic\AutoService.BusinessLogic.csproj" />
+    <ProjectReference Include="..\AutoService.DataAccess\AutoService.DataAccess.csproj" />
+  </ItemGroup>
+
+</Project>
