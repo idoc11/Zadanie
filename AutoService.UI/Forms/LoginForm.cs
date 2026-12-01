@@ -13,14 +13,14 @@ namespace AutoService.UI.Forms
 
         public LoginForm()
         {
-            UiHelper.ApplyFormStyle(this, "Автосервис — вход в систему", 400, 330);
+            UiHelper.ApplyFormStyle(this, "Автосервис — вход в систему", 400, 345);
             StartPosition = FormStartPosition.CenterScreen;
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
 
             var title = new Label
             {
-                Text = "🔧 Автосервис",
+                Text = "Автосервис",
                 Font = new Font("Segoe UI Semibold", 18F),
                 ForeColor = UiHelper.Accent,
                 AutoSize = true,
@@ -55,11 +55,11 @@ namespace AutoService.UI.Forms
 
             var hint = new Label
             {
-                Text = "Демо: admin / admin123, manager / manager123, mechanic / mechanic123",
+                Text = "Демо-входы: admin / admin123,  manager / manager123,\nmechanic / mechanic123",
                 ForeColor = Color.Gray,
                 Font = new Font("Segoe UI", 8F),
                 AutoSize = true,
-                Location = new Point(33, 295)
+                Location = new Point(33, 292)
             };
 
             Controls.AddRange(new Control[] { title, subtitle, lblLogin, txtLogin, lblPassword, txtPassword,

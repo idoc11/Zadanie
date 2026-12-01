@@ -40,6 +40,12 @@ namespace AutoService.UI.Forms
             grid.ColumnHeadersDefaultCellStyle.BackColor = Light;
             grid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI Semibold", 10F);
             grid.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(250, 251, 253);
+            // после привязки данных растягиваем столбцы на всю ширину таблицы
+            grid.DataBindingComplete += (s, e) =>
+            {
+                foreach (DataGridViewColumn col in grid.Columns)
+                    col.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            };
             return grid;
         }
 

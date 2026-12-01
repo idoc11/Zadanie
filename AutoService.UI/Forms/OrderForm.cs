@@ -33,9 +33,9 @@ namespace AutoService.UI.Forms
 
             // ----- шапка заказа -----
             var head = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, ColumnCount = 4, Padding = new Padding(12) };
-            head.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 90));
+            head.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110));
             head.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-            head.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 90));
+            head.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 115));
             head.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
 
             lblTitle = new Label { Font = UiHelper.TitleFont, AutoSize = true };
@@ -63,9 +63,9 @@ namespace AutoService.UI.Forms
             head.SetColumnSpan(headButtons, 2);
 
             // ----- добавление работ и запчастей -----
-            grpAdd = new GroupBox { Text = "Добавить в заказ", Dock = DockStyle.Top, Height = 110, Padding = new Padding(10) };
+            grpAdd = new GroupBox { Text = "Добавить в заказ", Dock = DockStyle.Top, Height = 135, Padding = new Padding(10) };
             var addTable = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 4 };
-            addTable.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 90));
+            addTable.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 100));
             addTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             addTable.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 80));
             addTable.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 170));
@@ -89,9 +89,9 @@ namespace AutoService.UI.Forms
             // ----- нижняя панель -----
             var bottom = new FlowLayoutPanel { Dock = DockStyle.Bottom, AutoSize = true, Padding = new Padding(10) };
             btnRemove = UiHelper.CreateButton("Удалить позицию", BtnRemove_Click, 150);
-            btnInProgress = UiHelper.CreateButton("▶ В работу", (s, e) => ChangeStatus(OrderStatus.InProgress), 120);
-            btnClose = UiHelper.CreateButton("✔ Закрыть заказ", (s, e) => ChangeStatus(OrderStatus.Done), 150, primary: true);
-            btnCancel = UiHelper.CreateButton("✖ Отменить заказ", (s, e) => ChangeStatus(OrderStatus.Cancelled), 150);
+            btnInProgress = UiHelper.CreateButton("В работу", (s, e) => ChangeStatus(OrderStatus.InProgress), 120);
+            btnClose = UiHelper.CreateButton("Закрыть заказ", (s, e) => ChangeStatus(OrderStatus.Done), 150, primary: true);
+            btnCancel = UiHelper.CreateButton("Отменить заказ", (s, e) => ChangeStatus(OrderStatus.Cancelled), 150);
             lblTotal = new Label
             {
                 AutoSize = true,

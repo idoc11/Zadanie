@@ -39,7 +39,7 @@ namespace AutoService.UI.Forms
             };
             var logo = new Label
             {
-                Text = "🔧 Автосервис",
+                Text = "Автосервис",
                 ForeColor = Color.White,
                 Font = new Font("Segoe UI Semibold", 15F),
                 AutoSize = true,
@@ -47,14 +47,14 @@ namespace AutoService.UI.Forms
             };
             nav.Controls.Add(logo);
 
-            btnNewOrder = NavButton("➕  Новый заказ", (s, e) => OpenOrder(null));
-            btnEditOrder = NavButton("✏  Редактировать заказ", (s, e) => OpenSelectedOrder());
-            btnOpenOrder = NavButton("📋  Открыть заказ", (s, e) => OpenSelectedOrder());
-            btnClients = NavButton("👤  Клиенты и авто", (s, e) => ShowDialogForm(new ClientForm()));
-            btnCatalog = NavButton("📦  Услуги и запчасти", (s, e) => ShowDialogForm(new CatalogForm()));
-            btnReports = NavButton("📊  Отчёты", (s, e) => ShowDialogForm(new ReportForm()));
-            btnManageUsers = NavButton("🔑  Пользователи", (s, e) => ShowDialogForm(new UserForm()));
-            var btnLogout = NavButton("⏏  Сменить пользователя", (s, e) => { LogoutRequested = true; Close(); });
+            btnNewOrder = NavButton("Новый заказ", (s, e) => OpenOrder(null));
+            btnEditOrder = NavButton("Редактировать заказ", (s, e) => OpenSelectedOrder());
+            btnOpenOrder = NavButton("Открыть заказ", (s, e) => OpenSelectedOrder());
+            btnClients = NavButton("Клиенты и авто", (s, e) => ShowDialogForm(new ClientForm()));
+            btnCatalog = NavButton("Услуги и запчасти", (s, e) => ShowDialogForm(new CatalogForm()));
+            btnReports = NavButton("Отчёты", (s, e) => ShowDialogForm(new ReportForm()));
+            btnManageUsers = NavButton("Пользователи", (s, e) => ShowDialogForm(new UserForm()));
+            var btnLogout = NavButton("Сменить пользователя", (s, e) => { LogoutRequested = true; Close(); });
 
             nav.Controls.AddRange(new Control[] { btnNewOrder, btnEditOrder, btnOpenOrder, btnClients,
                                                   btnCatalog, btnReports, btnManageUsers, btnLogout });
@@ -187,7 +187,7 @@ namespace AutoService.UI.Forms
             lblLowStock.Visible = low.Count > 0;
             if (low.Count > 0)
             {
-                lblLowStock.Text = "⚠ Заканчиваются запчасти: " + string.Join(";   ", low);
+                lblLowStock.Text = "Внимание! Заканчиваются запчасти: " + string.Join(";   ", low);
                 lblLowStock.Height = 34;
             }
         }
