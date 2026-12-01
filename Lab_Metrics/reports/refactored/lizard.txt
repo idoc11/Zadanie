@@ -1,0 +1,32 @@
+================================================
+  NLOC    CCN   token  PARAM  length  location  
+------------------------------------------------
+       4      2     43      1       4 Validator::check@12-15@refactored/Validator.h
+       3      2     17      1       3 Validator::isInRange@18-20@refactored/Validator.h
+       3      1     34      2       3 Reporter::report@9-11@refactored/Reporter.h
+       8      4     36      1       8 Reporter::prefixFor@14-21@refactored/Reporter.h
+       3      3     26      1       3 Reporter::streamFor@23-25@refactored/Reporter.h
+       5      2     40      1       5 AbsSumStrategy::apply@17-21@refactored/ProcessingStrategy.h
+       5      2     37      1       5 SquareSumStrategy::apply@27-31@refactored/ProcessingStrategy.h
+       3      1     23      1       3 FirstValueStrategy::apply@37-39@refactored/ProcessingStrategy.h
+       7      3     51      1       7 makeStrategy@43-49@refactored/ProcessingStrategy.h
+      14      3    114      3      14 Pipeline::run@13-26@refactored/Pipeline.h
+       4      2     45      2       4 DataProcessor::process@9-12@refactored/DataProcessor.h
+      18      3    146      0      18 main@7-24@refactored/main.cpp
+6 file analyzed.
+==============================================================
+NLOC    Avg.NLOC  AvgCCN  Avg.token  function_cnt    file
+--------------------------------------------------------------
+     15       3.5     2.0       30.0         2     refactored/Validator.h
+     20       4.7     2.7       32.0         3     refactored/Reporter.h
+     37       5.0     2.0       37.8         4     refactored/ProcessingStrategy.h
+     27      14.0     3.0      114.0         1     refactored/Pipeline.h
+     10       4.0     2.0       45.0         1     refactored/DataProcessor.h
+     21      18.0     3.0      146.0         1     refactored/main.cpp
+
+===============================================================================================================
+No thresholds exceeded (cyclomatic_complexity > 15 or length > 1000 or nloc > 1000000 or parameter_count > 100)
+==========================================================================================
+Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt
+------------------------------------------------------------------------------------------
+       130       6.4     2.3       51.0       12            0      0.00    0.00

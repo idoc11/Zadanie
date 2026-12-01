@@ -1,0 +1,6 @@
+Метод                                     CCN  NLOC        V      D         E  MI(VS)
+DataProcessor::process                      7    17   430.86  27.92   12030.9    53.8
+Pipeline::run                               3    14   466.11  15.65    7295.6    55.9
+Reporter::report                            4     8   342.35  14.86    5086.4    62.0
+Validator::check                            5     7   202.12  10.91    2204.9    64.7
+main                                        3    18   567.09  16.55    9386.2    52.9
