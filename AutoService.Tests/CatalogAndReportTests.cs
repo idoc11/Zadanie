@@ -97,6 +97,9 @@ namespace AutoService.Tests
                 Assert.That(ws.Cell(1, 1).Style.Font.Bold, Is.True);
                 Assert.That(ws.Cell(2, 3).GetString(), Is.EqualTo("Тестов Тест Тестович"));
                 Assert.That(ws.LastRowUsed().RowNumber(), Is.EqualTo(2));
+                // сумма записана числом, а не текстом
+                Assert.That(ws.Cell(2, 8).DataType, Is.EqualTo(XLDataType.Number));
+                Assert.That(ws.Cell(2, 8).GetDouble(), Is.EqualTo(1000d));
             }
             finally
             {

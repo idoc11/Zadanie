@@ -60,7 +60,12 @@ namespace AutoService.UI.Forms
             {
                 _report = _service.GetOrdersReport(dtFrom.Value, dtTo.Value);
                 gridOrders.DataSource = _report;
-                if (gridOrders.Columns.Contains("Сумма, руб.")) gridOrders.Columns["Сумма, руб."].DefaultCellStyle.Format = "N2";
+                if (gridOrders.Columns.Contains("Сумма, руб."))
+                {
+                    gridOrders.Columns["Сумма, руб."].DefaultCellStyle.Format = "N2";
+                    gridOrders.Columns["Сумма, руб."].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+                }
+                if (gridOrders.Columns.Contains("№ заказа")) gridOrders.Columns["№ заказа"].FillWeight = 50;
                 gridWorkload.DataSource = _service.GetMechanicsWorkload(dtFrom.Value, dtTo.Value);
 
                 var s = ReportService.Summarize(_report);

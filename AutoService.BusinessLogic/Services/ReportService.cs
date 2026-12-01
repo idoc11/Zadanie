@@ -70,9 +70,26 @@ namespace AutoService.BusinessLogic.Services
             }
             for (int row = 0; row < data.Rows.Count; row++)
                 for (int col = 0; col < data.Columns.Count; col++)
-                    ws.Cell(row + 2, col + 1).Value = data.Rows[row][col]?.ToString() ?? "";
+                {
+                    object value = data.Rows[row][col];
+                    var cell = ws.Cell(row + 2, col + 1);
+                    if (value is double || value is decimal || value is float)
+                    {
+                        // суммы записываем числом, чтобы в Excel их можно было складывать
+                        cell.Value = Convert.ToDouble(value);
+                        cell.Style.NumberFormat.Format = "#,##0.00";
+                    }
+                    else if (value is long || value is int)
+                        cell.Value = Convert.ToDouble(value);
+                    else
+                        cell.Value = value?.ToString() ?? "";
+                }
 
+            ws.SheetView.FreezeRows(1);                 // заголовок остаётся на месте при прокрутке
+            if (data.Rows.Count > 0) ws.RangeUsed().SetAutoFilter();
             ws.Columns().AdjustToContents();
+            foreach (var column in ws.ColumnsUsed())
+                column.Width += 2;                      // запас под кнопку автофильтра
             wb.SaveAs(filePath);
         }
     }

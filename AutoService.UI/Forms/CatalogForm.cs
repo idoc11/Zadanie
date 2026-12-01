@@ -67,11 +67,15 @@ namespace AutoService.UI.Forms
             UiHelper.HideColumns(gridServices, "ServiceId");
             UiHelper.SetHeaders(gridServices, ("Name", "Название"), ("Price", "Цена, ₽"), ("DurationMinutes", "Норматив, мин"));
             gridServices.Columns["Price"].DefaultCellStyle.Format = "N2";
+            gridServices.Columns["Price"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+            gridServices.Columns["DurationMinutes"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
 
             gridParts.DataSource = _service.GetParts();
             UiHelper.HideColumns(gridParts, "PartId");
             UiHelper.SetHeaders(gridParts, ("Name", "Наименование"), ("Article", "Артикул"), ("Price", "Цена, ₽"), ("StockQuantity", "Остаток, шт."));
             gridParts.Columns["Price"].DefaultCellStyle.Format = "N2";
+            gridParts.Columns["Price"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+            gridParts.Columns["StockQuantity"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
         }
 
         private void EditService(ServiceItem s)

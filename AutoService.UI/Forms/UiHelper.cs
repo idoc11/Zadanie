@@ -35,17 +35,27 @@ namespace AutoService.UI.Forms
                 BackgroundColor = Color.White,
                 BorderStyle = BorderStyle.FixedSingle,
                 RowHeadersVisible = false,
-                EnableHeadersVisualStyles = false
+                EnableHeadersVisualStyles = false,
+                ScrollBars = ScrollBars.Vertical   // столбцы растягиваются по ширине, горизонтальная прокрутка не нужна
             };
             grid.ColumnHeadersDefaultCellStyle.BackColor = Light;
             grid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI Semibold", 10F);
             grid.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(250, 251, 253);
             // после привязки данных растягиваем столбцы на всю ширину таблицы
+            // После привязки данных заново включаем режим Fill, чтобы столбцы
+            // растянулись на всю ширину таблицы и при первом показе окна.
+            void Refill()
+            {
+                grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
+                grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            }
             grid.DataBindingComplete += (s, e) =>
             {
-                foreach (DataGridViewColumn col in grid.Columns)
-                    col.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                Refill();
+                if (grid.IsHandleCreated) grid.BeginInvoke((Action)Refill);
             };
+            grid.HandleCreated += (s, e) => grid.BeginInvoke((Action)Refill);
+            grid.SizeChanged += (s, e) => { if (grid.Columns.Count > 0) Refill(); };
             return grid;
         }
 
@@ -114,7 +124,14 @@ namespace AutoService.UI.Forms
         public static void HideColumns(DataGridView grid, params string[] names)
         {
             foreach (var n in names)
-                if (grid.Columns.Contains(n)) grid.Columns[n].Visible = false;
+                if (grid.Columns.Contains(n))
+                {
+                    grid.Columns[n].Visible = false;
+                    // скрытый столбец не должен участвовать в распределении ширины
+                    grid.Columns[n].AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+                    grid.Columns[n].MinimumWidth = 2;
+                    grid.Columns[n].Width = 2;
+                }
         }
 
         public static void SetHeaders(DataGridView grid, params (string Column, string Header)[] headers)

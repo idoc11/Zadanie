@@ -123,13 +123,13 @@ namespace AutoService.DataAccess.Repositories
             using var conn = Db.Open(_connectionString);
             using var cmd = new SQLiteCommand(@"
                 SELECT o.OrderId      AS [№ заказа],
-                       o.CreatedAt    AS [Дата создания],
+                       strftime('%d.%m.%Y %H:%M', o.CreatedAt) AS [Дата создания],
                        c.FullName     AS [Клиент],
                        car.Brand || ' ' || car.Model || ' (' || car.LicensePlate || ')' AS [Автомобиль],
                        COALESCE(u.FullName, '—') AS [Мастер],
                        CASE o.Status WHEN 'New' THEN 'Новый' WHEN 'InProgress' THEN 'В работе'
                                      WHEN 'Done' THEN 'Выполнен' ELSE 'Отменён' END AS [Статус],
-                       COALESCE(o.ClosedAt, '') AS [Дата закрытия],
+                       COALESCE(strftime('%d.%m.%Y %H:%M', o.ClosedAt), '') AS [Дата закрытия],
                        o.TotalAmount  AS [Сумма, руб.]
                 FROM WorkOrders o
                 JOIN Clients c ON c.ClientId = o.ClientId

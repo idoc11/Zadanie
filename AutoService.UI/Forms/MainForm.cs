@@ -123,6 +123,7 @@ namespace AutoService.UI.Forms
             {
                 btnReports.Visible = false;       // механик не видит отчёты и финансы
                 btnEditOrder.Enabled = false;     // и не редактирует заказы
+                btnEditOrder.Visible = false;     // вместо неё механику показана кнопка «Открыть заказ»
                 btnNewOrder.Visible = false;
                 btnClients.Visible = false;
                 btnCatalog.Visible = false;       // нет доступа к справочникам
@@ -153,7 +154,9 @@ namespace AutoService.UI.Forms
                 if (gridOrders.Columns.Contains("TotalAmount"))
                 {
                     gridOrders.Columns["TotalAmount"].DefaultCellStyle.Format = "N2";
-                    gridOrders.Columns["TotalAmount"].Visible = Session.RoleName != Roles.Mechanic;
+                    gridOrders.Columns["TotalAmount"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+                    if (Session.RoleName == Roles.Mechanic)
+                        UiHelper.HideColumns(gridOrders, "TotalAmount"); // механик не видит финансы
                 }
                 foreach (var c in new[] { "CreatedAt", "ClosedAt" })
                     if (gridOrders.Columns.Contains(c)) gridOrders.Columns[c].DefaultCellStyle.Format = "dd.MM.yyyy HH:mm";

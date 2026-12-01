@@ -21,6 +21,8 @@ namespace AutoService.UI.Forms
         private readonly Button btnCreate, btnSaveMaster, btnAddService, btnAddPart, btnRemove,
                                 btnInProgress, btnClose, btnCancel;
         private readonly GroupBox grpAdd;
+        private readonly TableLayoutPanel head;
+        private readonly Dictionary<ComboBox, TextBox> _readOnlyViews = new();
 
         public OrderForm(int? orderId)
         {
@@ -32,7 +34,7 @@ namespace AutoService.UI.Forms
             UiHelper.ApplyFormStyle(this, "Заказ-наряд", 980, 640);
 
             // ----- шапка заказа -----
-            var head = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, ColumnCount = 4, Padding = new Padding(12) };
+            head = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, ColumnCount = 4, Padding = new Padding(12) };
             head.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110));
             head.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
             head.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 115));
@@ -168,18 +170,13 @@ namespace AutoService.UI.Forms
             lblTitle.Text = $"Заказ № {order.OrderId} от {order.CreatedAt:dd.MM.yyyy HH:mm}";
             lblStatus.Text = "Статус: " + OrderStatus.ToRussian(order.Status);
 
-            if (_canEdit)
-            {
-                cmbClient.SelectedItem = ((List<Client>)cmbClient.DataSource).FirstOrDefault(c => c.ClientId == order.ClientId);
-                cmbCar.SelectedItem = (cmbCar.DataSource as List<Car>)?.FirstOrDefault(c => c.CarId == order.CarId);
-            }
-            else
-            {
-                cmbClient.DataSource = new List<string> { order.ClientName };
-                cmbCar.DataSource = new List<string> { order.CarTitle };
-            }
+            // клиента и автомобиль у созданного заказа менять нельзя — показываем их как текст
+            ShowReadOnly(cmbClient, order.ClientName);
+            ShowReadOnly(cmbCar, order.CarTitle);
             foreach (var item in cmbMaster.Items)
                 if (item is User u && u.UserId == order.MasterId) cmbMaster.SelectedItem = item;
+            if (!_canEdit || OrderService.IsClosed(order.Status))
+                ShowReadOnly(cmbMaster, order.MasterName ?? "— не назначен —");
 
             var items = _orders.GetOrderItems(order.OrderId);
             gridItems.DataSource = items.Select(i => new
@@ -192,12 +189,35 @@ namespace AutoService.UI.Forms
                 Сумма = i.Sum
             }).ToList();
             UiHelper.HideColumns(gridItems, "ItemId");
+            if (gridItems.Columns.Contains("Наименование")) gridItems.Columns["Наименование"].FillWeight = 260;
+            if (gridItems.Columns.Contains("Тип")) gridItems.Columns["Тип"].FillWeight = 70;
+            if (gridItems.Columns.Contains("Количество")) gridItems.Columns["Количество"].FillWeight = 70;
             if (_isMechanic) UiHelper.HideColumns(gridItems, "Цена", "Сумма");
             foreach (var col in new[] { "Цена", "Сумма" })
                 if (gridItems.Columns.Contains(col)) gridItems.Columns[col].DefaultCellStyle.Format = "N2";
+            foreach (var col in new[] { "Количество", "Цена", "Сумма" })
+                if (gridItems.Columns.Contains(col))
+                    gridItems.Columns[col].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
 
             lblTotal.Text = _isMechanic ? "" : $"Итого: {order.TotalAmount:N2} ₽";
             UpdateControls(order);
+        }
+
+        /// <summary>
+        /// Заменяет выпадающий список полем «только для чтения»: текст отключённого списка
+        /// отображается бледно-серым и плохо читается.
+        /// </summary>
+        private void ShowReadOnly(ComboBox combo, string text)
+        {
+            if (!_readOnlyViews.TryGetValue(combo, out var box))
+            {
+                var pos = head.GetPositionFromControl(combo);
+                box = new TextBox { ReadOnly = true, BackColor = UiHelper.Light, Dock = DockStyle.Fill, Margin = combo.Margin };
+                head.Controls.Remove(combo);
+                head.Controls.Add(box, pos.Column, pos.Row);
+                _readOnlyViews[combo] = box;
+            }
+            box.Text = text;
         }
 
         /// <summary>Включает/выключает элементы в зависимости от роли и статуса заказа.</summary>
